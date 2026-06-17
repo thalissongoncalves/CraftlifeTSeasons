@@ -1,0 +1,21 @@
+name: CraftlifeTSeasons
+version: ${project.version}
+main: com.craftlife.tseasons.CraftlifeTSeasons
+api-version: "1.20"
+author: Craftlife
+description: Executa comandos de console uma vez por transição de estação do CustomCrops.
+
+depend: [PlaceholderAPI]
+softdepend: [CustomCrops]
+
+commands:
+  craftlifetseasons:
+    description: Comando administrativo do CraftlifeTSeasons.
+    aliases: [cts, tseasons]
+    permission: craftlifetseasons.admin
+    usage: "/<command> <reload|status|force|check>"
+
+permissions:
+  craftlifetseasons.admin:
+    description: Acesso a todos os subcomandos administrativos.
+    default: op

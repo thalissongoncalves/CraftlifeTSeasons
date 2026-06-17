@@ -1,0 +1,56 @@
+# CraftlifeTSeasons
+# Configuracao das transicoes de estacao.
+#
+# Os comandos abaixo rodam UMA vez quando a estacao muda, pelo console.
+# Em caso de queda do servidor no meio de uma transicao, a lista pode
+# ser executada de novo no proximo boot - entao mantenha tudo idempotente
+# (use 'set' em vez de 'add', etc).
+
+
+# Intervalo entre verificacoes da placeholder %customcrops_season%.
+# 300s (5min) ja e mais que suficiente. Minimo permitido: 10s.
+check-interval-seconds: 300
+
+# No primeiro boot do plugin, quando ainda nao existe historico salvo,
+# nao executa nada por padrao (a estacao atual ja deve estar aplicada
+# manualmente). Mude pra true se quiser forcar execucao nessa situacao.
+execute-on-first-run: false
+
+# Loga cada verificacao no console. So liga isso pra debugar.
+debug: false
+
+# Nome do mundo onde as estacoes correm. O CustomCrops expoe a estacao
+# por mundo via placeholder, entao precisamos saber qual ler.
+# Confere o 'level-name' do seu server.properties (padrao: "world").
+world: world
+
+
+seasons:
+
+  verao:
+    - "lp group default permission set shop.verao true"
+    - "lp group default permission unset shop.primavera"
+    - "lp group default permission unset shop.outono"
+    - "lp group default permission unset shop.inverno"
+    - "broadcast &eO Verao chegou! Loja sazonal liberada."
+
+  primavera:
+    - "lp group default permission set shop.primavera true"
+    - "lp group default permission unset shop.verao"
+    - "lp group default permission unset shop.outono"
+    - "lp group default permission unset shop.inverno"
+    - "broadcast &aA Primavera comecou! Confira a nova loja."
+
+  outono:
+    - "lp group default permission set shop.outono true"
+    - "lp group default permission unset shop.verao"
+    - "lp group default permission unset shop.primavera"
+    - "lp group default permission unset shop.inverno"
+    - "broadcast &6Chegou o Outono. Nova loja sazonal disponivel."
+
+  inverno:
+    - "lp group default permission set shop.inverno true"
+    - "lp group default permission unset shop.verao"
+    - "lp group default permission unset shop.primavera"
+    - "lp group default permission unset shop.outono"
+    - "broadcast &bO Inverno chegou. Loja sazonal aberta."
